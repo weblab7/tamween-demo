@@ -961,6 +961,13 @@ async function delCert(id){ if(!confirm("حذف الشهادة؟")) return;
   await api("/rest/v1/certs?id=eq."+id,{method:"DELETE",auth:true}); toast("تم الحذف"); route(); }
 
 /* ---------- router ---------- */
+function ensureDemoBar(){
+  if(!C.DEMO || document.getElementById("demoBar")) return;
+  const d = document.createElement("div");
+  d.id = "demoBar";
+  d.innerHTML = 'نموذج تجريبي — بيانات للعرض فقط · <a href="javascript:resetDemo()">إعادة ضبط البيانات</a>';
+  document.body.appendChild(d);
+}
 async function route(){
   const h = location.hash || "#/"; let m, o;
   try{
@@ -979,6 +986,7 @@ async function route(){
   }catch(x){ o = `<div class="panel empty" style="max-width:520px;margin:60px auto">تعذر تحميل البيانات. تأكد من الاتصال بالإنترنت.</div>`; }
   document.body.innerHTML = o;
   tickClock();
+  ensureDemoBar();
   const hv = document.getElementById("hero"); if(hv){ goSlide(0); }
 }
 addEventListener("hashchange", () => { route(); scrollTo(0,0); });
